@@ -1,21 +1,25 @@
 import { Analytics } from '@vercel/analytics/next'
 import type { Metadata } from 'next'
-import { Geist, Instrument_Serif } from 'next/font/google'
+import { Bebas_Neue, DM_Sans } from 'next/font/google'
 import './globals.css'
 
-const geistSans = Geist({ variable: '--font-geist-sans', subsets: ['latin'] })
-const instrumentSerif = Instrument_Serif({
-  variable: '--font-instrument-serif',
+const bebasNeue = Bebas_Neue({
+  variable: '--font-display',
   weight: '400',
-  style: ['normal', 'italic'],
   subsets: ['latin'],
+})
+
+const dmSans = DM_Sans({
+  variable: '--font-body',
+  subsets: ['latin'],
+  weight: ['300', '400', '500'],
+  style: ['normal', 'italic'],
 })
 
 export const metadata: Metadata = {
   title: 'Francisco Godoy — Desarrollador Full Stack',
   description:
     'Portafolio de Francisco Godoy, desarrollador Full Stack. Aplicaciones web escalables y funcionales con React, Vue, .NET y SQL Server.',
-  generator: 'v0.app',
   openGraph: {
     title: 'Francisco Godoy — Desarrollador Full Stack',
     description:
@@ -33,9 +37,17 @@ export default function RootLayout({
   return (
     <html
       lang="es"
-      className={`${geistSans.variable} ${instrumentSerif.variable} bg-background`}
+      className={`${bebasNeue.variable} ${dmSans.variable} dark`}
     >
-      <body className="font-sans antialiased">
+      <body
+        style={{
+          background: '#080808',
+          color: '#ffffff',
+          fontFamily: 'var(--font-body, sans-serif)',
+          WebkitFontSmoothing: 'antialiased',
+          margin: 0,
+        }}
+      >
         {children}
         {process.env.NODE_ENV === 'production' && <Analytics />}
       </body>

@@ -1,6 +1,6 @@
 'use client'
 
-import { Reveal } from './reveal'
+import { motion } from 'motion/react'
 import { Check } from 'lucide-react'
 
 const offers = [
@@ -13,42 +13,113 @@ const offers = [
 
 export function About() {
   return (
-    <section className="border-t border-border px-6 py-24 sm:py-32">
-      <div className="mx-auto grid max-w-6xl gap-12 lg:grid-cols-2 lg:gap-20">
-        <Reveal>
-          <div className="lg:sticky lg:top-32">
-            <p className="text-sm font-medium text-primary">Sobre mí</p>
-            <h2 className="mt-3 text-balance text-3xl font-medium tracking-tight sm:text-4xl">
-              Un servicio integral de desarrollo web, de principio a fin.
-            </h2>
-            <p className="mt-6 text-pretty leading-relaxed text-muted-foreground">
+    <section
+      style={{
+        background: '#080808',
+        borderTop: '1px solid #1a1a1a',
+        padding: '120px 40px',
+      }}
+    >
+      <div style={{ maxWidth: 1280, margin: '0 auto' }}>
+
+        <motion.div
+          initial={{ opacity: 0, y: 30 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: true }}
+          transition={{ duration: 0.8, ease: [0.16, 1, 0.3, 1] as [number,number,number,number] }}
+          style={{ marginBottom: 80 }}
+        >
+          <p style={{
+            fontFamily: 'var(--font-body, "DM Sans", sans-serif)',
+            fontSize: 11,
+            letterSpacing: '0.2em',
+            textTransform: 'uppercase',
+            color: '#f97316',
+            marginBottom: 16,
+          }}>
+            ( Sobre mí )
+          </p>
+          <h2 style={{
+            fontFamily: 'var(--font-display, "Bebas Neue", sans-serif)',
+            fontSize: 'clamp(52px, 8vw, 100px)',
+            fontWeight: 400,
+            color: '#fff',
+            letterSpacing: '-0.01em',
+            lineHeight: 0.92,
+            margin: 0,
+            maxWidth: 800,
+          }}>
+            Desarrollo integral,<br />de inicio a fin.
+          </h2>
+        </motion.div>
+
+        {/* Two column */}
+        <div style={{
+          display: 'grid',
+          gridTemplateColumns: '1fr 1fr',
+          gap: 80,
+          alignItems: 'start',
+        }}>
+          <motion.div
+            initial={{ opacity: 0, y: 30 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true }}
+            transition={{ duration: 0.8 }}
+          >
+            <p style={{
+              fontFamily: 'var(--font-body, "DM Sans", sans-serif)',
+              fontSize: 17,
+              lineHeight: 1.7,
+              color: '#666',
+              margin: 0,
+            }}>
               Ofrezco un servicio completo e integral, abarcando todos los pasos
               desde el prototipado inicial hasta la configuración de dominio y
               hosting. Trabajo con tecnologías modernas como React, Vue.js,
               Angular, .NET/C# y SQL Server para crear soluciones escalables,
               funcionales y de alto rendimiento.
             </p>
-          </div>
-        </Reveal>
+          </motion.div>
 
-        <Reveal delay={0.1}>
-          <ul className="flex flex-col">
+          <ul style={{ listStyle: 'none', margin: 0, padding: 0 }}>
             {offers.map((offer, i) => (
-              <li
+              <motion.li
                 key={offer}
-                className="flex items-center gap-4 border-b border-border py-5 first:border-t"
+                initial={{ opacity: 0, x: 20 }}
+                whileInView={{ opacity: 1, x: 0 }}
+                viewport={{ once: true }}
+                transition={{ duration: 0.5, delay: i * 0.07 }}
+                style={{
+                  display: 'flex',
+                  alignItems: 'center',
+                  gap: 16,
+                  padding: '20px 0',
+                  borderBottom: '1px solid #1a1a1a',
+                  ...(i === 0 ? { borderTop: '1px solid #1a1a1a' } : {}),
+                }}
               >
-                <span className="flex size-8 shrink-0 items-center justify-center rounded-full bg-accent text-accent-foreground">
-                  <Check className="size-4" />
-                </span>
-                <span className="text-lg tracking-tight">{offer}</span>
-                <span className="ml-auto font-mono text-xs text-muted-foreground">
+                <span style={{
+                  fontFamily: 'var(--font-body, "DM Sans", sans-serif)',
+                  fontSize: 10,
+                  color: '#333',
+                  letterSpacing: '0.1em',
+                  minWidth: 24,
+                }}>
                   {String(i + 1).padStart(2, '0')}
                 </span>
-              </li>
+                <span style={{
+                  fontFamily: 'var(--font-body, "DM Sans", sans-serif)',
+                  fontSize: 15,
+                  color: '#ccc',
+                  flex: 1,
+                }}>
+                  {offer}
+                </span>
+                <Check size={14} style={{ color: '#f97316', flexShrink: 0 }} />
+              </motion.li>
             ))}
           </ul>
-        </Reveal>
+        </div>
       </div>
     </section>
   )

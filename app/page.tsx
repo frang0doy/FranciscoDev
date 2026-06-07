@@ -5,18 +5,25 @@ import { Projects } from '@/components/projects'
 import { About } from '@/components/about'
 import { Tools } from '@/components/tools'
 import { Contact, Footer } from '@/components/contact'
+import { PreloaderWrapper } from '@/components/preloader-wrapper'
+import { CustomCursor } from '@/components/custom-cursor'
 
 export default function Page() {
   return (
-    <main className="min-h-screen bg-background text-foreground">
-      <SiteNav />
-      <Hero />
-      <Services />
-      <Projects />
-      <About />
-      <Tools />
-      <Contact />
-      <Footer />
-    </main>
+    <>
+      <PreloaderWrapper />
+      <CustomCursor />
+
+      <main style={{ background: '#080808' }}>
+        <SiteNav />
+        <Hero />
+        <Services />
+        <Projects />
+        <About />
+        <Tools />
+        <Contact />
+        <Footer />
+      </main>
+    </>
   )
 }

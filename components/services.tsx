@@ -1,39 +1,108 @@
 'use client'
 
+import { motion } from 'motion/react'
 import { services } from '@/lib/portfolio-data'
-import { Reveal } from './reveal'
 
 export function Services() {
   return (
-    <section id="servicios" className="border-t border-border px-6 py-24 sm:py-32">
-      <div className="mx-auto max-w-6xl">
-        <Reveal>
-          <div>
-            <p className="text-sm font-medium text-primary">Qué hago</p>
-            <h2 className="mt-3 max-w-2xl text-balance text-3xl font-medium tracking-tight sm:text-5xl">
-              Un servicio completo, del prototipo al despliegue.
-            </h2>
-          </div>
-        </Reveal>
+    <section
+      id="servicios"
+      style={{ background: '#080808', borderTop: '1px solid #1a1a1a', padding: '96px 40px' }}
+    >
+      <div style={{ maxWidth: 1280, margin: '0 auto' }}>
 
-        <div className="mt-16 grid gap-px overflow-hidden rounded-2xl border border-border bg-border sm:grid-cols-2 lg:grid-cols-3">
+        {/* Header */}
+        <motion.div
+          initial={{ opacity: 0, y: 24 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: true, margin: '-60px' }}
+          transition={{ duration: 0.7, ease: [0.22, 1, 0.36, 1] as [number,number,number,number] }}
+          style={{ marginBottom: 56 }}
+        >
+          <p style={{
+            fontFamily: 'var(--font-body)',
+            fontSize: 13,
+            fontWeight: 500,
+            color: '#f97316',
+            marginBottom: 12,
+            letterSpacing: '0.01em',
+          }}>
+            Qué hago
+          </p>
+          <h2 style={{
+            fontFamily: 'var(--font-body)',
+            fontSize: 'clamp(28px, 5vw, 52px)',
+            fontWeight: 500,
+            color: '#ffffff',
+            letterSpacing: '-0.03em',
+            lineHeight: 1.05,
+            maxWidth: 600,
+            margin: 0,
+          }}>
+            Un servicio completo, del prototipo al despliegue.
+          </h2>
+        </motion.div>
+
+        {/* Cards grid */}
+        <div style={{
+          display: 'grid',
+          gridTemplateColumns: 'repeat(3, 1fr)',
+          gap: 1,
+          background: '#1a1a1a',
+          border: '1px solid #1a1a1a',
+          borderRadius: 16,
+          overflow: 'hidden',
+        }}>
           {services.map((service, i) => (
-            <Reveal key={service.title} delay={(i % 3) * 0.08}>
-              <article className="group h-full bg-card p-8 transition-colors hover:bg-secondary">
-                <div className="flex items-center gap-3">
-                  <span className="font-mono text-sm text-primary">
-                    {String(i + 1).padStart(2, '0')}
-                  </span>
-                  <span className="h-px flex-1 bg-border" />
-                </div>
-                <h3 className="mt-6 text-xl font-medium tracking-tight">
-                  {service.title}
-                </h3>
-                <p className="mt-3 text-pretty text-sm leading-relaxed text-muted-foreground">
-                  {service.description}
-                </p>
-              </article>
-            </Reveal>
+            <motion.article
+              key={service.title}
+              initial={{ opacity: 0, y: 24 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: true, margin: '-40px' }}
+              transition={{ duration: 0.6, delay: (i % 3) * 0.08, ease: [0.22, 1, 0.36, 1] as [number,number,number,number] }}
+              style={{
+                background: '#0f0f0f',
+                padding: '32px',
+                transition: 'background 0.25s',
+              }}
+              onMouseEnter={e => (e.currentTarget.style.background = '#141414')}
+              onMouseLeave={e => (e.currentTarget.style.background = '#0f0f0f')}
+            >
+              {/* Index + line */}
+              <div style={{ display: 'flex', alignItems: 'center', gap: 12, marginBottom: 24 }}>
+                <span style={{
+                  fontFamily: 'var(--font-body)',
+                  fontSize: 12,
+                  fontWeight: 500,
+                  color: '#f97316',
+                  letterSpacing: '0.05em',
+                  fontVariantNumeric: 'tabular-nums',
+                }}>
+                  {String(i + 1).padStart(2, '0')}
+                </span>
+                <span style={{ flex: 1, height: 1, background: '#1e1e1e' }} />
+              </div>
+
+              <h3 style={{
+                fontFamily: 'var(--font-body)',
+                fontSize: 18,
+                fontWeight: 500,
+                color: '#ffffff',
+                letterSpacing: '-0.02em',
+                margin: '0 0 12px',
+              }}>
+                {service.title}
+              </h3>
+              <p style={{
+                fontFamily: 'var(--font-body)',
+                fontSize: 14,
+                lineHeight: 1.65,
+                color: '#555',
+                margin: 0,
+              }}>
+                {service.description}
+              </p>
+            </motion.article>
           ))}
         </div>
       </div>

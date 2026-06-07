@@ -6,10 +6,11 @@ import {
   motion,
   useMotionValueEvent,
   useScroll,
-  useTransform,
 } from 'motion/react'
 import { useRef, useState } from 'react'
 import { ArrowUpRight, Code2 } from 'lucide-react'
+
+const AMBER = '#f97316'
 
 export function Projects() {
   const ref = useRef<HTMLDivElement>(null)
@@ -25,262 +26,416 @@ export function Projects() {
     setActive(idx)
   })
 
-  const progressWidth = useTransform(scrollYProgress, [0, 1], ['0%', '100%'])
   const project = projects[active]
 
   return (
-    <section id="proyectos" className="border-t border-border">
-      {/* heading */}
-      <div className="mx-auto max-w-6xl px-6 pt-24 lg:pt-32">
-        <p className="text-sm font-medium text-primary">Trabajo seleccionado</p>
-        <h2 className="mt-3 max-w-2xl text-balance text-3xl font-medium tracking-tight sm:text-5xl">
-          Proyectos que combinan diseño e ingeniería.
-        </h2>
-      </div>
-
-      {/* pinned scroll experience (desktop) */}
+    <section
+      id="proyectos"
+      style={{ background: '#080808', borderTop: '1px solid #1a1a1a' }}
+    >
+      {/* ── Desktop: pinned scroll ── */}
       <div
         ref={ref}
-        className="relative hidden lg:block"
-        style={{ height: `${projects.length * 100}vh` }}
+        className="hidden lg:block"
+        style={{ height: `${projects.length * 100}vh`, position: 'relative' }}
       >
-        <div className="sticky top-0 flex h-screen items-center overflow-hidden">
-          <div className="mx-auto grid w-full max-w-6xl grid-cols-12 items-center gap-12 px-6">
-            {/* left: index list */}
-            <div className="col-span-5 flex flex-col justify-center">
-              <ul className="flex flex-col gap-1">
+        <div style={{
+          position: 'sticky',
+          top: 0,
+          height: '100vh',
+          display: 'grid',
+          gridTemplateColumns: '420px 1fr',
+          overflow: 'clip',
+        }}>
+
+          {/* ── Left panel ── */}
+          <div style={{
+            borderRight: '1px solid #1a1a1a',
+            display: 'flex',
+            flexDirection: 'column',
+            justifyContent: 'space-between',
+            padding: '48px 40px',
+            height: '100vh',
+            overflow: 'visible',
+          }}>
+            {/* Header */}
+            <div>
+              <p style={{
+                fontFamily: 'var(--font-body)',
+                fontSize: 11,
+                letterSpacing: '0.2em',
+                textTransform: 'uppercase',
+                color: AMBER,
+                marginBottom: 12,
+              }}>
+                ( Trabajo seleccionado )
+              </p>
+              <h2 style={{
+                fontFamily: 'var(--font-display)',
+                fontSize: 64,
+                fontWeight: 400,
+                color: '#fff',
+                lineHeight: 0.92,
+                margin: '0 0 40px',
+              }}>
+                Proyectos.
+              </h2>
+
+              {/* Project list */}
+              <ul style={{ listStyle: 'none', margin: 0, padding: 0 }}>
                 {projects.map((p, i) => (
-                  <li key={p.id}>
-                    <button
-                      type="button"
-                      className="group flex w-full items-baseline gap-4 py-2 text-left"
-                    >
-                      <span
-                        className={`font-mono text-xs transition-colors ${
-                          i === active
-                            ? 'text-primary'
-                            : 'text-muted-foreground/50'
-                        }`}
+                  <li key={p.id} style={{
+                    borderTop: '1px solid #1a1a1a',
+                    padding: '14px 0',
+                    display: 'flex',
+                    alignItems: 'center',
+                    gap: 16,
+                    ...(i === projects.length - 1 ? { borderBottom: '1px solid #1a1a1a' } : {}),
+                  }}>
+                    <span style={{
+                      fontFamily: 'var(--font-body)',
+                      fontSize: 10,
+                      color: i === active ? AMBER : '#2a2a2a',
+                      letterSpacing: '0.1em',
+                      minWidth: 22,
+                      transition: 'color 0.3s',
+                    }}>
+                      {p.index}
+                    </span>
+                    <span style={{
+                      fontFamily: 'var(--font-display)',
+                      fontSize: 20,
+                      color: i === active ? '#fff' : '#2e2e2e',
+                      lineHeight: 1,
+                      flex: 1,
+                      transition: 'color 0.3s',
+                      letterSpacing: '0.02em',
+                    }}>
+                      {p.title}
+                    </span>
+                    {i === active && (
+                      <motion.span
+                        initial={{ opacity: 0, x: 8 }}
+                        animate={{ opacity: 1, x: 0 }}
+                        style={{
+                          fontFamily: 'var(--font-body)',
+                          fontSize: 9,
+                          letterSpacing: '0.15em',
+                          textTransform: 'uppercase',
+                          color: AMBER,
+                          border: `1px solid ${AMBER}`,
+                          padding: '2px 8px',
+                          whiteSpace: 'nowrap',
+                        }}
                       >
-                        {p.index}
-                      </span>
-                      <span
-                        className={`text-2xl font-medium tracking-tight transition-all duration-300 ${
-                          i === active
-                            ? 'translate-x-0 text-foreground'
-                            : 'text-muted-foreground/40'
-                        }`}
-                      >
-                        {p.title}
-                      </span>
-                    </button>
+                        {p.category}
+                      </motion.span>
+                    )}
                   </li>
                 ))}
               </ul>
-
-              <div className="mt-10 h-px w-full bg-border">
-                <motion.div
-                  style={{ width: progressWidth }}
-                  className="h-px bg-primary"
-                />
-              </div>
             </div>
 
-            {/* right: active detail */}
-            <div className="col-span-7 flex max-h-[88vh] flex-col justify-center">
+            {/* Bottom: progress + CTAs */}
+            <div>
+              {/* Progress */}
+              <div style={{ marginBottom: 20 }}>
+                <div style={{ height: 1, background: '#1a1a1a', marginBottom: 8 }}>
+                  <div style={{
+                    height: '100%',
+                    background: AMBER,
+                    width: `${((active + 1) / projects.length) * 100}%`,
+                    transition: 'width 0.5s cubic-bezier(0.22,1,0.36,1)',
+                  }} />
+                </div>
+                <div style={{ display: 'flex', justifyContent: 'space-between' }}>
+                  <span style={{ fontFamily: 'var(--font-body)', fontSize: 10, color: '#333', letterSpacing: '0.1em' }}>
+                    {String(active + 1).padStart(2, '0')}
+                  </span>
+                  <span style={{ fontFamily: 'var(--font-body)', fontSize: 10, color: '#333', letterSpacing: '0.1em' }}>
+                    {String(projects.length).padStart(2, '0')}
+                  </span>
+                </div>
+              </div>
+
+
+            </div>
+          </div>
+
+          {/* ── Right panel: full mockup ── */}
+          <AnimatePresence mode="wait">
+            <motion.div
+              key={project.id}
+              initial={{ opacity: 0, y: 20 }}
+              animate={{ opacity: 1, y: 0 }}
+              exit={{ opacity: 0, y: -20 }}
+              transition={{ duration: 0.4, ease: [0.22, 1, 0.36, 1] as [number,number,number,number] }}
+              style={{
+                height: '100vh',
+                display: 'flex',
+                flexDirection: 'column',
+                justifyContent: 'center',
+                padding: '40px 48px',
+                gap: 20,
+                overflow: 'hidden',
+              }}
+            >
+              {/* Mockup visual — fills available space */}
+              <div style={{
+                position: 'relative',
+                flex: '1 1 0',
+                minHeight: 0,
+                background: '#0d0d0d',
+                border: '1px solid #1a1a1a',
+                borderRadius: 4,
+                overflow: 'hidden',
+              }}>
+                {/* Grid bg */}
+                <div aria-hidden style={{
+                  position: 'absolute', inset: 0, opacity: 0.025,
+                  backgroundImage: 'linear-gradient(#fff 1px, transparent 1px), linear-gradient(90deg, #fff 1px, transparent 1px)',
+                  backgroundSize: '40px 40px',
+                }} />
+
+                {/* Live tag */}
+                <div style={{
+                  position: 'absolute', top: 14, right: 16, zIndex: 2,
+                  fontFamily: 'var(--font-body)', fontSize: 10,
+                  letterSpacing: '0.15em', textTransform: 'uppercase',
+                  color: AMBER,
+                }}>
+                  Live ↗
+                </div>
+
+                {/* Desktop browser */}
+                <div style={{
+                  position: 'absolute',
+                  top: '50%', transform: 'translateY(-50%)',
+                  left: project.mobileImage ? '3%' : '50%',
+                  ...(project.mobileImage ? {} : { transform: 'translate(-50%,-50%)' }),
+                  width: project.mobileImage ? '72%' : '86%',
+                  height: '82%',
+                  background: '#111',
+                  border: '1px solid #2a2a2a',
+                  borderRadius: 6,
+                  overflow: 'hidden',
+                  display: 'flex',
+                  flexDirection: 'column',
+                  boxShadow: '0 24px 64px rgba(0,0,0,0.7)',
+                }}>
+                  <div style={{
+                    height: 26, background: '#1a1a1a',
+                    borderBottom: '1px solid #2a2a2a',
+                    display: 'flex', alignItems: 'center', gap: 5,
+                    padding: '0 10px', flexShrink: 0,
+                  }}>
+                    {[0,1,2].map(i => (
+                      <span key={i} style={{ width: 7, height: 7, borderRadius: '50%', background: '#2a2a2a' }} />
+                    ))}
+                  </div>
+                  <img
+                    src={project.image}
+                    alt={`Desktop — ${project.title}`}
+                    style={{ width: '100%', flex: 1, objectFit: 'cover', objectPosition: 'top' }}
+                  />
+                </div>
+
+                {/* Mobile browser */}
+                {project.mobileImage && (
+                  <div style={{
+                    position: 'absolute',
+                    bottom: '6%', right: '2%',
+                    width: '18%',
+                    aspectRatio: '9/18',
+                    background: '#111',
+                    border: '2px solid #2a2a2a',
+                    borderRadius: 14,
+                    overflow: 'hidden',
+                    display: 'flex',
+                    flexDirection: 'column',
+                    boxShadow: '0 16px 40px rgba(0,0,0,0.8)',
+                  }}>
+                    <div style={{
+                      height: 14, background: '#1a1a1a',
+                      display: 'flex', alignItems: 'center', justifyContent: 'center', flexShrink: 0,
+                    }}>
+                      <span style={{ width: 22, height: 3, borderRadius: 2, background: '#2a2a2a' }} />
+                    </div>
+                    <img
+                      src={project.mobileImage}
+                      alt={`Mobile — ${project.title}`}
+                      style={{ width: '100%', flex: 1, objectFit: 'cover', objectPosition: 'top' }}
+                    />
+                  </div>
+                )}
+              </div>
+
+              {/* Project info below mockup */}
               <AnimatePresence mode="wait">
                 <motion.div
-                  key={project.id}
-                  initial={{ opacity: 0, y: 24 }}
-                  animate={{ opacity: 1, y: 0 }}
-                  exit={{ opacity: 0, y: -16 }}
-                  transition={{ duration: 0.4, ease: [0.22, 1, 0.36, 1] }}
-                  className="flex flex-col"
+                  key={project.id + '-info'}
+                  initial={{ opacity: 0 }}
+                  animate={{ opacity: 1 }}
+                  exit={{ opacity: 0 }}
+                  transition={{ duration: 0.3 }}
+                  style={{ flexShrink: 0 }}
                 >
-                  <ProjectVisual
-                    image={project.image}
-                    mobileImage={project.mobileImage}
-                    title={project.title}
-                  />
-                  <div className="mt-5">
-                    <span className="text-xs uppercase tracking-widest text-primary">
-                      {project.category}
-                    </span>
-                    <h3 className="mt-2 text-2xl font-medium tracking-tight sm:text-3xl">
-                      {project.title}
-                    </h3>
-                    <p className="mt-2 max-w-xl text-pretty text-sm leading-relaxed text-muted-foreground">
-                      {project.description}
-                    </p>
-                    <div className="mt-4 flex flex-wrap gap-2">
-                      {project.tags.map((tag) => (
-                        <span
-                          key={tag}
-                          className="rounded-full border border-border bg-card px-3 py-1 text-xs text-muted-foreground"
-                        >
-                          {tag}
-                        </span>
-                      ))}
-                    </div>
-                    <div className="mt-5 flex gap-3">
-                      {project.liveUrl && (
-                        <a
-                          href={project.liveUrl}
-                          target="_blank"
-                          rel="noopener noreferrer"
-                          className="group inline-flex items-center gap-2 rounded-full bg-foreground px-5 py-2.5 text-sm font-medium text-background transition-opacity hover:opacity-90"
-                        >
-                          Ver proyecto
-                          <ArrowUpRight className="size-4 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
-                        </a>
-                      )}
-                      {project.codeUrl && project.codeUrl !== '#' && (
-                        <a
-                          href={project.codeUrl}
-                          target="_blank"
-                          rel="noopener noreferrer"
-                          className="inline-flex items-center gap-2 rounded-full border border-border bg-card px-5 py-2.5 text-sm font-medium transition-colors hover:bg-secondary"
-                        >
-                          <Code2 className="size-4" />
-                          Código
-                        </a>
-                      )}
+                  <div style={{ display: 'flex', gap: 24, flexWrap: 'wrap' }}>
+                    {/* Title + description */}
+                    <div style={{ flex: 1, minWidth: 0 }}>
+                      <h3 style={{
+                        fontFamily: 'var(--font-display)',
+                        fontSize: 28,
+                        color: '#fff',
+                        margin: '0 0 6px',
+                        lineHeight: 1,
+                      }}>
+                        {project.title}
+                      </h3>
+                      <p style={{
+                        fontFamily: 'var(--font-body)',
+                        fontSize: 13,
+                        lineHeight: 1.6,
+                        color: '#555',
+                        margin: '0 0 12px',
+                      }}>
+                        {project.description}
+                      </p>
+                      {/* Tags */}
+                      <div style={{ display: 'flex', flexWrap: 'wrap', gap: 6, marginBottom: 16 }}>
+                        {project.tags.map(tag => (
+                          <span key={tag} style={{
+                            fontFamily: 'var(--font-body)', fontSize: 10,
+                            letterSpacing: '0.1em', textTransform: 'uppercase',
+                            color: '#444', border: '1px solid #1e1e1e', padding: '4px 10px',
+                          }}>
+                            {tag}
+                          </span>
+                        ))}
+                      </div>
+                      {/* CTA */}
+                      <div style={{ display: 'flex', gap: 10, flexWrap: 'wrap' }}>
+                        {project.liveUrl && (
+                          <a
+                            href={project.liveUrl}
+                            target="_blank"
+                            rel="noopener noreferrer"
+                            style={{
+                              display: 'inline-flex', alignItems: 'center', gap: 6,
+                              fontFamily: 'var(--font-body)', fontSize: 10,
+                              letterSpacing: '0.15em', textTransform: 'uppercase',
+                              color: '#080808', background: AMBER, padding: '11px 20px',
+                              transition: 'opacity 0.2s',
+                            }}
+                            onMouseEnter={e => (e.currentTarget.style.opacity = '0.85')}
+                            onMouseLeave={e => (e.currentTarget.style.opacity = '1')}
+                          >
+                            Ver proyecto <ArrowUpRight size={12} />
+                          </a>
+                        )}
+                        {project.codeUrl && project.codeUrl !== '#' && (
+                          <a
+                            href={project.codeUrl}
+                            target="_blank"
+                            rel="noopener noreferrer"
+                            style={{
+                              display: 'inline-flex', alignItems: 'center', gap: 6,
+                              fontFamily: 'var(--font-body)', fontSize: 10,
+                              letterSpacing: '0.15em', textTransform: 'uppercase',
+                              color: '#555', border: '1px solid #2a2a2a', padding: '11px 20px',
+                              transition: 'color 0.2s, border-color 0.2s',
+                            }}
+                            onMouseEnter={e => { e.currentTarget.style.color = '#fff'; e.currentTarget.style.borderColor = '#555' }}
+                            onMouseLeave={e => { e.currentTarget.style.color = '#555'; e.currentTarget.style.borderColor = '#2a2a2a' }}
+                          >
+                            <Code2 size={12} /> Código
+                          </a>
+                        )}
+                      </div>
                     </div>
                   </div>
                 </motion.div>
               </AnimatePresence>
-            </div>
-          </div>
+            </motion.div>
+          </AnimatePresence>
         </div>
       </div>
 
-      {/* mobile stacked cards */}
-      <div className="mx-auto max-w-6xl px-6 py-16 lg:hidden">
-        <div className="flex flex-col gap-6">
-          {projects.map((p, i) => (
-            <motion.article
+      {/* ── Mobile: stacked cards ── */}
+      <div className="lg:hidden" style={{ padding: '80px 24px' }}>
+        <div style={{ marginBottom: 48 }}>
+          <p style={{ fontFamily: 'var(--font-body)', fontSize: 11, letterSpacing: '0.2em', textTransform: 'uppercase', color: AMBER, marginBottom: 12 }}>
+            ( Trabajo seleccionado )
+          </p>
+          <h2 style={{ fontFamily: 'var(--font-display)', fontSize: 52, color: '#fff', lineHeight: 0.92, margin: 0 }}>
+            Proyectos.
+          </h2>
+        </div>
+        <div style={{ display: 'flex', flexDirection: 'column', gap: 56 }}>
+          {projects.map((p) => (
+            <motion.div
               key={p.id}
               initial={{ opacity: 0, y: 24 }}
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true, margin: '-60px' }}
               transition={{ duration: 0.5 }}
-              className="overflow-hidden rounded-2xl border border-border bg-card"
             >
-              <ProjectVisual image={p.image} mobileImage={p.mobileImage} title={p.title} compact />
-              <div className="p-6">
-                <span className="text-xs uppercase tracking-widest text-primary">
-                  {p.category}
-                </span>
-                <h3 className="mt-2 text-xl font-medium tracking-tight">
-                  {p.title}
-                </h3>
-                <p className="mt-2 text-pretty text-sm leading-relaxed text-muted-foreground">
-                  {p.description}
-                </p>
-                <div className="mt-4 flex flex-wrap gap-2">
-                  {p.tags.map((tag) => (
-                    <span
-                      key={tag}
-                      className="rounded-full border border-border px-3 py-1 text-xs text-muted-foreground"
-                    >
-                      {tag}
-                    </span>
-                  ))}
+              {/* Mockup */}
+              <div style={{
+                position: 'relative', width: '100%', aspectRatio: '16/10',
+                background: '#0d0d0d', border: '1px solid #1a1a1a',
+                borderRadius: 4, overflow: 'hidden', marginBottom: 20,
+              }}>
+                <div style={{
+                  position: 'absolute', top: '50%', transform: 'translateY(-50%)',
+                  left: p.mobileImage ? '3%' : '50%',
+                  ...(p.mobileImage ? {} : { transform: 'translate(-50%,-50%)' }),
+                  width: p.mobileImage ? '72%' : '86%', height: '82%',
+                  background: '#111', border: '1px solid #2a2a2a',
+                  borderRadius: 4, overflow: 'hidden',
+                  display: 'flex', flexDirection: 'column',
+                }}>
+                  <div style={{ height: 22, background: '#1a1a1a', borderBottom: '1px solid #2a2a2a', display: 'flex', alignItems: 'center', gap: 4, padding: '0 8px', flexShrink: 0 }}>
+                    {[0,1,2].map(i => <span key={i} style={{ width: 6, height: 6, borderRadius: '50%', background: '#2a2a2a' }} />)}
+                  </div>
+                  <img src={p.image} alt={p.title} style={{ width: '100%', flex: 1, objectFit: 'cover', objectPosition: 'top' }} />
                 </div>
-                <div className="mt-5 flex gap-3">
-                  {p.liveUrl && (
-                    <a
-                      href={p.liveUrl}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className="inline-flex items-center gap-2 rounded-full bg-foreground px-4 py-2 text-sm font-medium text-background"
-                    >
-                      Ver proyecto
-                      <ArrowUpRight className="size-4" />
-                    </a>
-                  )}
-                  {p.codeUrl && p.codeUrl !== '#' && (
-                    <a
-                      href={p.codeUrl}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className="inline-flex items-center gap-2 rounded-full border border-border px-4 py-2 text-sm font-medium"
-                    >
-                      <Code2 className="size-4" />
-                      Código
-                    </a>
-                  )}
-                </div>
+                {p.mobileImage && (
+                  <div style={{
+                    position: 'absolute', bottom: '5%', right: '2%',
+                    width: '18%', aspectRatio: '9/18',
+                    background: '#111', border: '2px solid #2a2a2a',
+                    borderRadius: 10, overflow: 'hidden', display: 'flex', flexDirection: 'column',
+                  }}>
+                    <div style={{ height: 12, background: '#1a1a1a', display: 'flex', alignItems: 'center', justifyContent: 'center', flexShrink: 0 }}>
+                      <span style={{ width: 18, height: 2, borderRadius: 2, background: '#2a2a2a' }} />
+                    </div>
+                    <img src={p.mobileImage} alt={`Mobile — ${p.title}`} style={{ width: '100%', flex: 1, objectFit: 'cover', objectPosition: 'top' }} />
+                  </div>
+                )}
               </div>
-            </motion.article>
+
+              <span style={{ fontFamily: 'var(--font-body)', fontSize: 10, letterSpacing: '0.18em', textTransform: 'uppercase', color: AMBER }}>{p.category}</span>
+              <h3 style={{ fontFamily: 'var(--font-display)', fontSize: 28, color: '#fff', margin: '6px 0 8px' }}>{p.title}</h3>
+              <p style={{ fontFamily: 'var(--font-body)', fontSize: 13, color: '#555', lineHeight: 1.6, marginBottom: 14 }}>{p.description}</p>
+              <div style={{ display: 'flex', flexWrap: 'wrap', gap: 6, marginBottom: 16 }}>
+                {p.tags.map(tag => (
+                  <span key={tag} style={{ fontFamily: 'var(--font-body)', fontSize: 10, color: '#444', border: '1px solid #1e1e1e', padding: '3px 10px', letterSpacing: '0.1em', textTransform: 'uppercase' }}>{tag}</span>
+                ))}
+              </div>
+              {p.liveUrl && (
+                <a href={p.liveUrl} target="_blank" rel="noopener noreferrer" style={{
+                  display: 'inline-flex', alignItems: 'center', gap: 6,
+                  fontFamily: 'var(--font-body)', fontSize: 10, letterSpacing: '0.15em', textTransform: 'uppercase',
+                  color: '#080808', background: AMBER, padding: '11px 20px',
+                }}>
+                  Ver proyecto <ArrowUpRight size={12} />
+                </a>
+              )}
+            </motion.div>
           ))}
         </div>
       </div>
     </section>
-  )
-}
-
-function ProjectVisual({
-  image,
-  mobileImage,
-  title,
-  compact = false,
-}: {
-  image: string
-  mobileImage?: string
-  title: string
-  compact?: boolean
-}) {
-  return (
-    <div
-      className={`relative w-full overflow-hidden rounded-xl border border-border bg-secondary ${
-        compact ? 'aspect-[16/11]' : 'aspect-[16/10] max-h-[48vh]'
-      }`}
-    >
-      {/* fondo de cuadrícula sutil */}
-      <div
-        aria-hidden
-        className="absolute inset-0 opacity-[0.05]"
-        style={{
-          backgroundImage:
-            'linear-gradient(var(--foreground) 1px, transparent 1px), linear-gradient(90deg, var(--foreground) 1px, transparent 1px)',
-          backgroundSize: '40px 40px',
-        }}
-      />
-
-      {/* marco de navegador (escritorio) — dimensionado por la altura del rectángulo */}
-      <div
-        className={`absolute top-1/2 flex -translate-y-1/2 flex-col overflow-hidden rounded-lg border border-border bg-card shadow-lg ${
-          mobileImage
-            ? 'left-[3%] h-[88%] aspect-[3/2]'
-            : 'left-1/2 h-[92%] -translate-x-1/2 aspect-[16/11]'
-        }`}
-      >
-        <div className="flex shrink-0 items-center gap-1.5 border-b border-border bg-secondary px-3 py-2">
-          <span className="size-2 rounded-full bg-border" />
-          <span className="size-2 rounded-full bg-border" />
-          <span className="size-2 rounded-full bg-border" />
-        </div>
-        <img
-          src={image || '/placeholder.svg'}
-          alt={`Vista de escritorio del proyecto ${title}`}
-          className="min-h-0 w-full flex-1 object-cover object-top"
-        />
-      </div>
-
-      {/* marco de móvil (solo si hay mobileImage) — también por altura */}
-      {mobileImage && (
-        <div className="absolute bottom-[6%] right-[2%] flex h-[82%] aspect-[1/2] flex-col overflow-hidden rounded-2xl border-2 border-border bg-card shadow-xl">
-          <div className="flex shrink-0 justify-center py-1.5">
-            <span className="h-1 w-10 rounded-full bg-border" />
-          </div>
-          <img
-            src={mobileImage || '/placeholder.svg'}
-            alt={`Vista móvil del proyecto ${title}`}
-            className="min-h-0 w-full flex-1 object-cover object-top"
-          />
-        </div>
-      )}
-    </div>
   )
 }
