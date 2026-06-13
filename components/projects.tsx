@@ -58,7 +58,6 @@ export function Projects() {
             height: '100vh',
             overflow: 'visible',
           }}>
-            {/* Header */}
             <div>
               <p style={{
                 fontFamily: 'var(--font-body)',
@@ -81,7 +80,6 @@ export function Projects() {
                 Proyectos.
               </h2>
 
-              {/* Project list */}
               <ul style={{ listStyle: 'none', margin: 0, padding: 0 }}>
                 {projects.map((p, i) => (
                   <li key={p.id} style={{
@@ -136,9 +134,7 @@ export function Projects() {
               </ul>
             </div>
 
-            {/* Bottom: progress + CTAs */}
             <div>
-              {/* Progress */}
               <div style={{ marginBottom: 20 }}>
                 <div style={{ height: 1, background: '#1a1a1a', marginBottom: 8 }}>
                   <div style={{
@@ -157,120 +153,47 @@ export function Projects() {
                   </span>
                 </div>
               </div>
-
-
             </div>
           </div>
 
-          {/* ── Right panel: full mockup ── */}
+          {/* ── Right panel: mockup image ── */}
           <AnimatePresence mode="wait">
             <motion.div
               key={project.id}
               initial={{ opacity: 0, y: 20 }}
               animate={{ opacity: 1, y: 0 }}
               exit={{ opacity: 0, y: -20 }}
-              transition={{ duration: 0.4, ease: [0.22, 1, 0.36, 1] as [number,number,number,number] }}
+              transition={{ duration: 0.4, ease: [0.22, 1, 0.36, 1] as [number, number, number, number] }}
               style={{
                 height: '100vh',
                 display: 'flex',
                 flexDirection: 'column',
                 justifyContent: 'center',
-                padding: '40px 48px',
-                gap: 20,
+                padding: '20px 24px',
+                gap: 16,
                 overflow: 'hidden',
               }}
             >
-              {/* Mockup visual — fills available space */}
+              {/* Mockup image */}
               <div style={{
-                position: 'relative',
                 flex: '1 1 0',
                 minHeight: 0,
-                background: '#0d0d0d',
-                border: '1px solid #1a1a1a',
-                borderRadius: 4,
-                overflow: 'hidden',
+                display: 'flex',
+                alignItems: 'center',
+                justifyContent: 'center',
               }}>
-                {/* Grid bg */}
-                <div aria-hidden style={{
-                  position: 'absolute', inset: 0, opacity: 0.025,
-                  backgroundImage: 'linear-gradient(#fff 1px, transparent 1px), linear-gradient(90deg, #fff 1px, transparent 1px)',
-                  backgroundSize: '40px 40px',
-                }} />
-
-                {/* Live tag */}
-                <div style={{
-                  position: 'absolute', top: 14, right: 16, zIndex: 2,
-                  fontFamily: 'var(--font-body)', fontSize: 10,
-                  letterSpacing: '0.15em', textTransform: 'uppercase',
-                  color: AMBER,
-                }}>
-                  Live ↗
-                </div>
-
-                {/* Desktop browser */}
-                <div style={{
-                  position: 'absolute',
-                  top: '50%', transform: 'translateY(-50%)',
-                  left: project.mobileImage ? '3%' : '50%',
-                  ...(project.mobileImage ? {} : { transform: 'translate(-50%,-50%)' }),
-                  width: project.mobileImage ? '72%' : '86%',
-                  height: '82%',
-                  background: '#111',
-                  border: '1px solid #2a2a2a',
-                  borderRadius: 6,
-                  overflow: 'hidden',
-                  display: 'flex',
-                  flexDirection: 'column',
-                  boxShadow: '0 24px 64px rgba(0,0,0,0.7)',
-                }}>
-                  <div style={{
-                    height: 26, background: '#1a1a1a',
-                    borderBottom: '1px solid #2a2a2a',
-                    display: 'flex', alignItems: 'center', gap: 5,
-                    padding: '0 10px', flexShrink: 0,
-                  }}>
-                    {[0,1,2].map(i => (
-                      <span key={i} style={{ width: 7, height: 7, borderRadius: '50%', background: '#2a2a2a' }} />
-                    ))}
-                  </div>
-                  <img
-                    src={project.image}
-                    alt={`Desktop — ${project.title}`}
-                    style={{ width: '100%', flex: 1, objectFit: 'cover', objectPosition: 'top' }}
-                  />
-                </div>
-
-                {/* Mobile browser */}
-                {project.mobileImage && (
-                  <div style={{
-                    position: 'absolute',
-                    bottom: '6%', right: '2%',
-                    width: '18%',
-                    aspectRatio: '9/18',
-                    background: '#111',
-                    border: '2px solid #2a2a2a',
-                    borderRadius: 14,
-                    overflow: 'hidden',
-                    display: 'flex',
-                    flexDirection: 'column',
-                    boxShadow: '0 16px 40px rgba(0,0,0,0.8)',
-                  }}>
-                    <div style={{
-                      height: 14, background: '#1a1a1a',
-                      display: 'flex', alignItems: 'center', justifyContent: 'center', flexShrink: 0,
-                    }}>
-                      <span style={{ width: 22, height: 3, borderRadius: 2, background: '#2a2a2a' }} />
-                    </div>
-                    <img
-                      src={project.mobileImage}
-                      alt={`Mobile — ${project.title}`}
-                      style={{ width: '100%', flex: 1, objectFit: 'cover', objectPosition: 'top' }}
-                    />
-                  </div>
-                )}
+                <img
+                  src={project.image}
+                  alt={`Mockup — ${project.title}`}
+                  style={{
+                    maxWidth: '100%',
+                    maxHeight: '100%',
+                    objectFit: 'contain',
+                  }}
+                />
               </div>
 
-              {/* Project info below mockup */}
+              {/* Project info */}
               <AnimatePresence mode="wait">
                 <motion.div
                   key={project.id + '-info'}
@@ -281,28 +204,26 @@ export function Projects() {
                   style={{ flexShrink: 0 }}
                 >
                   <div style={{ display: 'flex', gap: 24, flexWrap: 'wrap' }}>
-                    {/* Title + description */}
                     <div style={{ flex: 1, minWidth: 0 }}>
                       <h3 style={{
                         fontFamily: 'var(--font-display)',
-                        fontSize: 28,
+                        fontSize: 26,
                         color: '#fff',
-                        margin: '0 0 6px',
+                        margin: '0 0 4px',
                         lineHeight: 1,
                       }}>
                         {project.title}
                       </h3>
                       <p style={{
                         fontFamily: 'var(--font-body)',
-                        fontSize: 13,
+                        fontSize: 12,
                         lineHeight: 1.6,
                         color: '#555',
-                        margin: '0 0 12px',
+                        margin: '0 0 8px',
                       }}>
                         {project.description}
                       </p>
-                      {/* Tags */}
-                      <div style={{ display: 'flex', flexWrap: 'wrap', gap: 6, marginBottom: 16 }}>
+                      <div style={{ display: 'flex', flexWrap: 'wrap', gap: 6, marginBottom: 12 }}>
                         {project.tags.map(tag => (
                           <span key={tag} style={{
                             fontFamily: 'var(--font-body)', fontSize: 10,
@@ -313,7 +234,6 @@ export function Projects() {
                           </span>
                         ))}
                       </div>
-                      {/* CTA */}
                       <div style={{ display: 'flex', gap: 10, flexWrap: 'wrap' }}>
                         {project.liveUrl && (
                           <a
@@ -380,41 +300,13 @@ export function Projects() {
               viewport={{ once: true, margin: '-60px' }}
               transition={{ duration: 0.5 }}
             >
-              {/* Mockup */}
-              <div style={{
-                position: 'relative', width: '100%', aspectRatio: '16/10',
-                background: '#0d0d0d', border: '1px solid #1a1a1a',
-                borderRadius: 4, overflow: 'hidden', marginBottom: 20,
-              }}>
-                <div style={{
-                  position: 'absolute', top: '50%', transform: 'translateY(-50%)',
-                  left: p.mobileImage ? '3%' : '50%',
-                  ...(p.mobileImage ? {} : { transform: 'translate(-50%,-50%)' }),
-                  width: p.mobileImage ? '72%' : '86%', height: '82%',
-                  background: '#111', border: '1px solid #2a2a2a',
-                  borderRadius: 4, overflow: 'hidden',
-                  display: 'flex', flexDirection: 'column',
-                }}>
-                  <div style={{ height: 22, background: '#1a1a1a', borderBottom: '1px solid #2a2a2a', display: 'flex', alignItems: 'center', gap: 4, padding: '0 8px', flexShrink: 0 }}>
-                    {[0,1,2].map(i => <span key={i} style={{ width: 6, height: 6, borderRadius: '50%', background: '#2a2a2a' }} />)}
-                  </div>
-                  <img src={p.image} alt={p.title} style={{ width: '100%', flex: 1, objectFit: 'cover', objectPosition: 'top' }} />
-                </div>
-                {p.mobileImage && (
-                  <div style={{
-                    position: 'absolute', bottom: '5%', right: '2%',
-                    width: '18%', aspectRatio: '9/18',
-                    background: '#111', border: '2px solid #2a2a2a',
-                    borderRadius: 10, overflow: 'hidden', display: 'flex', flexDirection: 'column',
-                  }}>
-                    <div style={{ height: 12, background: '#1a1a1a', display: 'flex', alignItems: 'center', justifyContent: 'center', flexShrink: 0 }}>
-                      <span style={{ width: 18, height: 2, borderRadius: 2, background: '#2a2a2a' }} />
-                    </div>
-                    <img src={p.mobileImage} alt={`Mobile — ${p.title}`} style={{ width: '100%', flex: 1, objectFit: 'cover', objectPosition: 'top' }} />
-                  </div>
-                )}
+              <div style={{ width: '100%', marginBottom: 20 }}>
+                <img
+                  src={p.image}
+                  alt={`Mockup — ${p.title}`}
+                  style={{ width: '100%', height: 'auto', display: 'block' }}
+                />
               </div>
-
               <span style={{ fontFamily: 'var(--font-body)', fontSize: 10, letterSpacing: '0.18em', textTransform: 'uppercase', color: AMBER }}>{p.category}</span>
               <h3 style={{ fontFamily: 'var(--font-display)', fontSize: 28, color: '#fff', margin: '6px 0 8px' }}>{p.title}</h3>
               <p style={{ fontFamily: 'var(--font-body)', fontSize: 13, color: '#555', lineHeight: 1.6, marginBottom: 14 }}>{p.description}</p>

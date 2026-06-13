@@ -49,7 +49,7 @@ export function Contact() {
             fontSize: 11,
             letterSpacing: '0.2em',
             textTransform: 'uppercase',
-            color: '#555',
+            color: '#666',
             marginBottom: 24,
           }}>
             ( Contacto )
@@ -71,7 +71,7 @@ export function Contact() {
             fontFamily: 'var(--font-body, "DM Sans", sans-serif)',
             fontSize: 16,
             lineHeight: 1.6,
-            color: '#555',
+            color: '#888',
             maxWidth: 480,
             margin: '0 auto 48px',
           }}>
@@ -107,16 +107,16 @@ export function Contact() {
               style={{
                 fontFamily: 'var(--font-body, "DM Sans", sans-serif)',
                 fontSize: 14,
-                color: '#555',
+                color: '#888',
                 textDecoration: 'none',
                 display: 'inline-flex',
                 alignItems: 'center',
                 padding: '16px 24px',
-                border: '1px solid #1a1a1a',
+                border: '1px solid #2a2a2a',
                 transition: 'color 0.2s, border-color 0.2s',
               }}
               onMouseEnter={e => { e.currentTarget.style.color = '#fff'; e.currentTarget.style.borderColor = '#555' }}
-              onMouseLeave={e => { e.currentTarget.style.color = '#555'; e.currentTarget.style.borderColor = '#1a1a1a' }}
+              onMouseLeave={e => { e.currentTarget.style.color = '#888'; e.currentTarget.style.borderColor = '#2a2a2a' }}
             >
               franciscogodoy_@hotmail.com
             </a>
@@ -132,39 +132,45 @@ export function Footer() {
     <footer style={{
       background: '#080808',
       borderTop: '1px solid #1a1a1a',
-      padding: '32px 40px',
+      padding: '0 40px',
+      height: 64,
+      display: 'flex',
+      alignItems: 'center',
     }}>
       <div style={{
-        maxWidth: 1280,
-        margin: '0 auto',
+        width: '100%',
         display: 'flex',
         alignItems: 'center',
-        justifyContent: 'space-between',
-        flexWrap: 'wrap',
-        gap: 16,
+        justifyContent: 'center',
+        position: 'relative',
       }}>
+        {/* Logo — anclado a la izquierda */}
         <span style={{
           fontFamily: 'var(--font-display, "Bebas Neue", sans-serif)',
           fontSize: 20,
-          color: '#333',
+          color: '#aaa',
           letterSpacing: '0.05em',
+          position: 'absolute',
+          left: 0,
         }}>
           FG — {new Date().getFullYear()}
         </span>
 
+        {/* Centro */}
         <p style={{
           fontFamily: 'var(--font-body, "DM Sans", sans-serif)',
           fontSize: 12,
-          color: '#333',
+          color: '#666',
           margin: 0,
           letterSpacing: '0.05em',
         }}>
           Desarrollado por Francisco Godoy
         </p>
 
-        <div style={{ display: 'flex', gap: 32 }}>
+        {/* Links — anclados a la derecha */}
+        <div style={{ display: 'flex', gap: 32, position: 'absolute', right: 0 }}>
           {[
-            { label: 'GitHub', href: 'https://github.com/frang0doy' },
+            { label: 'GitHub',   href: 'https://github.com/frang0doy' },
             { label: 'LinkedIn', href: '#' },
             { label: '↑ Inicio', href: '#inicio' },
           ].map(link => (
@@ -176,12 +182,12 @@ export function Footer() {
                 fontSize: 11,
                 letterSpacing: '0.15em',
                 textTransform: 'uppercase',
-                color: '#444',
+                color: '#777',
                 textDecoration: 'none',
                 transition: 'color 0.2s',
               }}
               onMouseEnter={e => (e.currentTarget.style.color = '#fff')}
-              onMouseLeave={e => (e.currentTarget.style.color = '#444')}
+              onMouseLeave={e => (e.currentTarget.style.color = '#777')}
             >
               {link.label}
             </a>

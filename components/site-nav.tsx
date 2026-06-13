@@ -77,12 +77,12 @@ export function SiteNav() {
                     fontSize: 11,
                     letterSpacing: '0.16em',
                     textTransform: 'uppercase',
-                    color: '#777',
+                    color: '#aaa',
                     textDecoration: 'none',
                     transition: 'color 0.2s',
                   }}
                   onMouseEnter={e => (e.currentTarget.style.color = '#fff')}
-                  onMouseLeave={e => (e.currentTarget.style.color = '#777')}
+                  onMouseLeave={e => (e.currentTarget.style.color = '#aaa')}
                 >
                   {link.label}
                 </a>
