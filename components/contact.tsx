@@ -1,16 +1,26 @@
 'use client'
 
 import { motion } from 'motion/react'
+import { useEffect, useState } from 'react'
 import { ArrowUpRight } from 'lucide-react'
 
 export function Contact() {
+  const [isMobile, setIsMobile] = useState(false)
+
+  useEffect(() => {
+    const check = () => setIsMobile(window.innerWidth < 768)
+    check()
+    window.addEventListener('resize', check)
+    return () => window.removeEventListener('resize', check)
+  }, [])
+
   return (
     <section
       id="contacto"
       style={{
         background: '#080808',
         borderTop: '1px solid #1a1a1a',
-        padding: '140px 40px',
+        padding: isMobile ? '80px 24px' : '140px 40px',
         position: 'relative',
         overflow: 'hidden',
       }}
@@ -57,35 +67,44 @@ export function Contact() {
 
           <h2 style={{
             fontFamily: 'var(--font-display, "Bebas Neue", sans-serif)',
-            fontSize: 'clamp(64px, 12vw, 160px)',
+            fontSize: 'clamp(56px, 12vw, 160px)',
             fontWeight: 400,
             color: '#fff',
             letterSpacing: '-0.02em',
             lineHeight: 0.88,
-            margin: '0 0 48px',
+            margin: '0 0 32px',
           }}>
             ¿Tenés un<br />proyecto?
           </h2>
 
           <p style={{
             fontFamily: 'var(--font-body, "DM Sans", sans-serif)',
-            fontSize: 16,
+            fontSize: isMobile ? 15 : 16,
             lineHeight: 1.6,
             color: '#888',
             maxWidth: 480,
-            margin: '0 auto 48px',
+            margin: '0 auto 40px',
           }}>
             Estoy disponible para colaborar en nuevos proyectos. Contame qué
             necesitás y te respondo a la brevedad.
           </p>
 
-          <div style={{ display: 'flex', gap: 16, justifyContent: 'center', flexWrap: 'wrap' }}>
+          {/* CTAs */}
+          <div style={{
+            display: 'flex',
+            flexDirection: isMobile ? 'column' : 'row',
+            gap: 12,
+            justifyContent: 'center',
+            alignItems: 'center',
+          }}>
             <a
               href="mailto:franciscogodoy_@hotmail.com"
               style={{
                 display: 'inline-flex',
                 alignItems: 'center',
+                justifyContent: 'center',
                 gap: 10,
+                width: isMobile ? '100%' : 'auto',
                 fontFamily: 'var(--font-body, "DM Sans", sans-serif)',
                 fontSize: 12,
                 letterSpacing: '0.18em',
@@ -106,11 +125,13 @@ export function Contact() {
               href="mailto:franciscogodoy_@hotmail.com"
               style={{
                 fontFamily: 'var(--font-body, "DM Sans", sans-serif)',
-                fontSize: 14,
+                fontSize: isMobile ? 13 : 14,
                 color: '#888',
                 textDecoration: 'none',
                 display: 'inline-flex',
                 alignItems: 'center',
+                justifyContent: 'center',
+                width: isMobile ? '100%' : 'auto',
                 padding: '16px 24px',
                 border: '1px solid #2a2a2a',
                 transition: 'color 0.2s, border-color 0.2s',
@@ -128,6 +149,69 @@ export function Contact() {
 }
 
 export function Footer() {
+  const [isMobile, setIsMobile] = useState(false)
+
+  useEffect(() => {
+    const check = () => setIsMobile(window.innerWidth < 768)
+    check()
+    window.addEventListener('resize', check)
+    return () => window.removeEventListener('resize', check)
+  }, [])
+
+  if (isMobile) {
+    return (
+      <footer style={{
+        background: '#080808',
+        borderTop: '1px solid #1a1a1a',
+        padding: '24px 20px',
+      }}>
+        <div style={{ display: 'flex', flexDirection: 'column', gap: 16, alignItems: 'center' }}>
+          <span style={{
+            fontFamily: 'var(--font-display, "Bebas Neue", sans-serif)',
+            fontSize: 20,
+            color: '#aaa',
+            letterSpacing: '0.05em',
+          }}>
+            FG — {new Date().getFullYear()}
+          </span>
+
+          <div style={{ display: 'flex', gap: 24 }}>
+            {[
+              { label: 'GitHub',   href: 'https://github.com/frang0doy' },
+              { label: 'LinkedIn', href: '#' },
+              { label: '↑ Inicio', href: '#inicio' },
+            ].map(link => (
+              <a
+                key={link.label}
+                href={link.href}
+                style={{
+                  fontFamily: 'var(--font-body, "DM Sans", sans-serif)',
+                  fontSize: 11,
+                  letterSpacing: '0.15em',
+                  textTransform: 'uppercase',
+                  color: '#777',
+                  textDecoration: 'none',
+                }}
+              >
+                {link.label}
+              </a>
+            ))}
+          </div>
+
+          <p style={{
+            fontFamily: 'var(--font-body, "DM Sans", sans-serif)',
+            fontSize: 11,
+            color: '#444',
+            margin: 0,
+            letterSpacing: '0.05em',
+          }}>
+            Desarrollado por Francisco Godoy
+          </p>
+        </div>
+      </footer>
+    )
+  }
+
   return (
     <footer style={{
       background: '#080808',
@@ -144,7 +228,6 @@ export function Footer() {
         justifyContent: 'center',
         position: 'relative',
       }}>
-        {/* Logo — anclado a la izquierda */}
         <span style={{
           fontFamily: 'var(--font-display, "Bebas Neue", sans-serif)',
           fontSize: 20,
@@ -156,7 +239,6 @@ export function Footer() {
           FG — {new Date().getFullYear()}
         </span>
 
-        {/* Centro */}
         <p style={{
           fontFamily: 'var(--font-body, "DM Sans", sans-serif)',
           fontSize: 12,
@@ -167,7 +249,6 @@ export function Footer() {
           Desarrollado por Francisco Godoy
         </p>
 
-        {/* Links — anclados a la derecha */}
         <div style={{ display: 'flex', gap: 32, position: 'absolute', right: 0 }}>
           {[
             { label: 'GitHub',   href: 'https://github.com/frang0doy' },

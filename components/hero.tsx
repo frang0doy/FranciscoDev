@@ -24,8 +24,8 @@ export function Hero() {
         alignItems: 'center',
         overflow: 'hidden',
         background: '#080808',
-        padding: '0 40px',
-        paddingTop: 112,
+        padding: '0 24px',
+        paddingTop: 100,
       }}
     >
       {/* Subtle grid */}
@@ -46,7 +46,7 @@ export function Hero() {
           style={{
             display: 'inline-flex', alignItems: 'center', gap: 8,
             border: '1px solid #1e1e1e', background: '#0f0f0f',
-            padding: '6px 16px', borderRadius: 999, marginBottom: 32,
+            padding: '6px 16px', borderRadius: 999, marginBottom: 24,
           }}
         >
           <span style={{ position: 'relative', display: 'flex', width: 8, height: 8 }}>
@@ -58,7 +58,7 @@ export function Hero() {
             <span style={{ width: 8, height: 8, borderRadius: '50%', background: '#4ade80', position: 'relative' }} />
           </span>
           <span style={{
-            fontFamily: 'var(--font-body)', fontSize: 12,
+            fontFamily: 'var(--font-body)', fontSize: 11,
             color: '#666', letterSpacing: '0.03em',
           }}>
             Disponible para nuevos proyectos
@@ -72,13 +72,13 @@ export function Hero() {
           transition={{ duration: 0.7, delay: 0.05 }}
           style={{
             fontFamily: 'var(--font-body)',
-            fontSize: 'clamp(40px, 7vw, 88px)',
+            fontSize: 'clamp(36px, 10vw, 88px)',
             fontWeight: 500,
-            lineHeight: 1.02,
+            lineHeight: 1.05,
             letterSpacing: '-0.03em',
             color: '#ffffff',
             maxWidth: 900,
-            margin: '0 0 32px',
+            margin: '0 0 24px',
           }}
         >
           Francisco Godoy,{' '}
@@ -100,11 +100,11 @@ export function Hero() {
           transition={{ duration: 0.7, delay: 0.15 }}
           style={{
             fontFamily: 'var(--font-body)',
-            fontSize: 18,
+            fontSize: 'clamp(15px, 4vw, 18px)',
             lineHeight: 1.6,
-            color: '#555',
+            color: '#888',
             maxWidth: 520,
-            margin: '0 0 40px',
+            margin: '0 0 32px',
           }}
         >
           Desarrollo aplicaciones web escalables y funcionales integrando
@@ -116,7 +116,7 @@ export function Hero() {
           initial={{ opacity: 0, y: 24 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.7, delay: 0.25 }}
-          style={{ display: 'flex', flexWrap: 'wrap', gap: 12, marginBottom: 80 }}
+          style={{ display: 'flex', flexWrap: 'wrap', gap: 12, marginBottom: 60 }}
         >
           <a
             href="#contacto"
@@ -175,6 +175,16 @@ export function Hero() {
         @keyframes heroBounce {
           0%, 100% { transform: translateY(0); }
           50% { transform: translateY(5px); }
+        }
+
+        /* ── Mobile overrides ── */
+        @media (max-width: 768px) {
+          #inicio {
+            padding-left: 20px !important;
+            padding-right: 20px !important;
+            padding-top: 88px !important;
+            align-items: flex-start !important;
+          }
         }
       `}</style>
     </section>

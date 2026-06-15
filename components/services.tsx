@@ -1,13 +1,27 @@
 'use client'
 
 import { motion } from 'motion/react'
+import { useEffect, useState } from 'react'
 import { services } from '@/lib/portfolio-data'
 
 export function Services() {
+  const [isMobile, setIsMobile] = useState(false)
+
+  useEffect(() => {
+    const check = () => setIsMobile(window.innerWidth < 768)
+    check()
+    window.addEventListener('resize', check)
+    return () => window.removeEventListener('resize', check)
+  }, [])
+
   return (
     <section
       id="servicios"
-      style={{ background: '#080808', borderTop: '1px solid #1a1a1a', padding: '96px 40px' }}
+      style={{
+        background: '#080808',
+        borderTop: '1px solid #1a1a1a',
+        padding: isMobile ? '72px 20px' : '96px 40px',
+      }}
     >
       <div style={{ maxWidth: 1280, margin: '0 auto' }}>
 
@@ -17,7 +31,7 @@ export function Services() {
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true, margin: '-60px' }}
           transition={{ duration: 0.7, ease: [0.22, 1, 0.36, 1] as [number,number,number,number] }}
-          style={{ marginBottom: 56 }}
+          style={{ marginBottom: isMobile ? 36 : 56 }}
         >
           <p style={{
             fontFamily: 'var(--font-body)',
@@ -46,7 +60,7 @@ export function Services() {
         {/* Cards grid */}
         <div style={{
           display: 'grid',
-          gridTemplateColumns: 'repeat(3, 1fr)',
+          gridTemplateColumns: isMobile ? '1fr' : 'repeat(3, 1fr)',
           gap: 1,
           background: '#1a1a1a',
           border: '1px solid #1a1a1a',
@@ -59,17 +73,17 @@ export function Services() {
               initial={{ opacity: 0, y: 24 }}
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true, margin: '-40px' }}
-              transition={{ duration: 0.6, delay: (i % 3) * 0.08, ease: [0.22, 1, 0.36, 1] as [number,number,number,number] }}
+              transition={{ duration: 0.6, delay: isMobile ? 0 : (i % 3) * 0.08, ease: [0.22, 1, 0.36, 1] as [number,number,number,number] }}
               style={{
                 background: '#0f0f0f',
-                padding: '32px',
+                padding: isMobile ? '24px 20px' : '32px',
                 transition: 'background 0.25s',
               }}
               onMouseEnter={e => (e.currentTarget.style.background = '#141414')}
               onMouseLeave={e => (e.currentTarget.style.background = '#0f0f0f')}
             >
               {/* Index + line */}
-              <div style={{ display: 'flex', alignItems: 'center', gap: 12, marginBottom: 24 }}>
+              <div style={{ display: 'flex', alignItems: 'center', gap: 12, marginBottom: 20 }}>
                 <span style={{
                   fontFamily: 'var(--font-body)',
                   fontSize: 12,
@@ -85,11 +99,11 @@ export function Services() {
 
               <h3 style={{
                 fontFamily: 'var(--font-body)',
-                fontSize: 18,
+                fontSize: isMobile ? 17 : 18,
                 fontWeight: 500,
                 color: '#ffffff',
                 letterSpacing: '-0.02em',
-                margin: '0 0 12px',
+                margin: '0 0 10px',
               }}>
                 {service.title}
               </h3>
@@ -97,7 +111,7 @@ export function Services() {
                 fontFamily: 'var(--font-body)',
                 fontSize: 14,
                 lineHeight: 1.65,
-                color: '#555',
+                color: '#888',
                 margin: 0,
               }}>
                 {service.description}
