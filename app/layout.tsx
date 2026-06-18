@@ -17,7 +17,7 @@ const dmSans = DM_Sans({
 })
 
 export const metadata: Metadata = {
-  title: 'Francisco Godoy — Desarrollador Full Stack',
+  title: 'Francisco Godoy - Dev',
   description:
     'Portafolio de Francisco Godoy, desarrollador Full Stack. Aplicaciones web escalables y funcionales con React, Vue, .NET y SQL Server.',
   openGraph: {
