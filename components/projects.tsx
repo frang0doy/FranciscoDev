@@ -62,7 +62,7 @@ export function Projects() {
             display: 'flex',
             flexDirection: 'column',
             justifyContent: 'flex-start',
-            padding: '48px 32px',
+            padding: '32px 32px',
             height: '100vh',
             overflow: 'visible',
           }}>
@@ -83,7 +83,7 @@ export function Projects() {
                 fontWeight: 400,
                 color: '#fff',
                 lineHeight: 0.92,
-                margin: '0 0 40px',
+                margin: '0 0 20px',
               }}>
                 Proyectos.
               </h2>
@@ -92,7 +92,7 @@ export function Projects() {
                 {projects.map((p, i) => (
                   <li key={p.id} style={{
                     borderTop: '1px solid #1a1a1a',
-                    padding: '14px 0',
+                    padding: '10px 0',
                     display: 'flex',
                     alignItems: 'center',
                     gap: 16,
@@ -101,7 +101,7 @@ export function Projects() {
                     <span style={{
                       fontFamily: 'var(--font-body)',
                       fontSize: 10,
-                      color: i === active ? AMBER : '#2a2a2a',
+                      color: i === active ? AMBER : '#555',
                       letterSpacing: '0.1em',
                       minWidth: 22,
                       transition: 'color 0.3s',
@@ -111,7 +111,7 @@ export function Projects() {
                     <span style={{
                       fontFamily: 'var(--font-display)',
                       fontSize: 20,
-                      color: i === active ? '#fff' : '#2e2e2e',
+                      color: i === active ? '#fff' : '#666',
                       lineHeight: 1,
                       flex: 1,
                       transition: 'color 0.3s',
@@ -224,7 +224,7 @@ export function Projects() {
                         fontFamily: 'var(--font-body)',
                         fontSize: 12,
                         lineHeight: 1.6,
-                        color: '#555',
+                        color: '#999',
                         margin: '0 0 8px',
                       }}>
                         {project.description}
@@ -234,7 +234,7 @@ export function Projects() {
                           <span key={tag} style={{
                             fontFamily: 'var(--font-body)', fontSize: 10,
                             letterSpacing: '0.1em', textTransform: 'uppercase',
-                            color: '#444', border: '1px solid #1e1e1e', padding: '4px 10px',
+                            color: '#777', border: '1px solid #333', padding: '4px 10px',
                           }}>
                             {tag}
                           </span>
@@ -316,10 +316,10 @@ export function Projects() {
               </div>
               <span style={{ fontFamily: 'var(--font-body)', fontSize: 10, letterSpacing: '0.18em', textTransform: 'uppercase', color: AMBER }}>{p.category}</span>
               <h3 style={{ fontFamily: 'var(--font-display)', fontSize: 28, color: '#fff', margin: '6px 0 8px' }}>{p.title}</h3>
-              <p style={{ fontFamily: 'var(--font-body)', fontSize: 13, color: '#555', lineHeight: 1.6, marginBottom: 14 }}>{p.description}</p>
+              <p style={{ fontFamily: 'var(--font-body)', fontSize: 13, color: '#999', lineHeight: 1.6, marginBottom: 14 }}>{p.description}</p>
               <div style={{ display: 'flex', flexWrap: 'wrap', gap: 6, marginBottom: 16 }}>
                 {p.tags.map(tag => (
-                  <span key={tag} style={{ fontFamily: 'var(--font-body)', fontSize: 10, color: '#444', border: '1px solid #1e1e1e', padding: '3px 10px', letterSpacing: '0.1em', textTransform: 'uppercase' }}>{tag}</span>
+                  <span key={tag} style={{ fontFamily: 'var(--font-body)', fontSize: 10, color: '#777', border: '1px solid #333', padding: '3px 10px', letterSpacing: '0.1em', textTransform: 'uppercase' }}>{tag}</span>
                 ))}
               </div>
               {p.liveUrl && (

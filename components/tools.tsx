@@ -50,7 +50,6 @@ export function Tools() {
 
       {/* Marquee — izquierda a derecha */}
       <div style={{
-        borderTop: '1px solid #1a1a1a',
         borderBottom: '1px solid #1a1a1a',
         padding: '20px 0',
         position: 'relative',
@@ -66,7 +65,7 @@ export function Tools() {
           {doubled.map((tool, i) => (
             <span key={`a-${tool}-${i}`} style={{
               fontFamily: 'var(--font-display, "Bebas Neue", sans-serif)',
-              fontSize: 32, color: i % 7 === 0 ? '#f97316' : '#2a2a2a',
+              fontSize: 32, color: i % 7 === 0 ? '#f97316' : '#555',
               padding: '0 32px', letterSpacing: '0.03em',
               whiteSpace: 'nowrap', borderRight: '1px solid #1a1a1a', lineHeight: 1.5,
             }}>
@@ -93,7 +92,7 @@ export function Tools() {
           {doubled.map((tool, i) => (
             <span key={`b-${tool}-${i}`} style={{
               fontFamily: 'var(--font-display, "Bebas Neue", sans-serif)',
-              fontSize: 32, color: i % 5 === 2 ? '#f97316' : '#1e1e1e',
+              fontSize: 32, color: i % 5 === 2 ? '#f97316' : '#444',
               padding: '0 32px', letterSpacing: '0.03em',
               whiteSpace: 'nowrap', borderRight: '1px solid #1a1a1a', lineHeight: 1.5,
             }}>
