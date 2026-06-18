@@ -18,7 +18,7 @@ export const projects: Project[] = [
     title: 'Cop Recubrimientos',
     category: 'E-commerce',
     description:
-      'E-commerce completo con gestión de usuarios, inicio de sesión y precios mayoristas personalizados según el tipo de cliente. Integración de pasarela de pagos, carrito dinámico y panel de administración para productos, stock y ventas.',
+      'E-commerce a medida para una empresa de recubrimientos industriales. Incluye sistema de precios mayoristas por tipo de cliente, carrito dinámico, pasarela de pagos con Stripe y panel de administración para gestionar productos, stock y ventas en tiempo real.',
     tags: ['Next.js', 'TypeScript', 'SQL Server', 'Stripe'],
     image: '/proyectos/cop-recubrimientos-mockup.png',
     liveUrl: 'https://www.coprecubrimientos.com.ar/',
@@ -29,7 +29,7 @@ export const projects: Project[] = [
     title: 'Grupo A',
     category: 'Landing Page',
     description:
-      'Landing page minimalista para una marca de diseño, construcción e instalación, con enfoque en espacios modernos y funcionales.',
+      'Landing page para una empresa de diseño, construcción e instalación de espacios. Diseño minimalista con animaciones fluidas en GSAP, enfocado en transmitir modernidad y generar consultas de nuevos clientes.',
     tags: ['Next.js', 'JavaScript', 'Tailwind CSS', 'GSAP'],
     image: '/proyectos/grupo-a-mockup.png',
     liveUrl: 'https://grupo-a.netlify.app/',
@@ -40,7 +40,7 @@ export const projects: Project[] = [
     title: 'Sistema de Gestión de Inventario',
     category: 'Software',
     description:
-      'Sistema completo de gestión de inventario con funcionalidades avanzadas: gestión de productos, filtros y búsqueda, importación/exportación CSV y estadísticas en tiempo real.',
+      'Sistema web de gestión de inventario desarrollado para uso empresarial. Permite administrar productos con filtros avanzados, búsqueda en tiempo real, importación y exportación CSV, y un dashboard de estadísticas para tomar decisiones rápidas.',
     tags: ['Python', 'Flask', 'SQL', 'HTML/CSS'],
     image: '/proyectos/inventario-mockup.png',
     liveUrl: 'https://sistema-de-gestion-1-791o.onrender.com/',
@@ -51,7 +51,7 @@ export const projects: Project[] = [
     title: 'WentzelPharma',
     category: 'Corporativo',
     description:
-      'Sitio web corporativo para empresa farmacéutica con diseño moderno, animaciones fluidas y una experiencia de usuario optimizada.',
+      'Sitio corporativo para empresa farmacéutica. El desafío era transmitir confianza y profesionalismo: se logró con un diseño limpio, animaciones GSAP cuidadas y una arquitectura de contenido pensada para captar clientes del sector salud.',
     tags: ['Next.js', 'JavaScript', 'Tailwind CSS', 'GSAP'],
     image: '/proyectos/wentzelpharma-mockup.png',
     liveUrl: 'https://wentzelpharma.com/',
@@ -62,7 +62,7 @@ export const projects: Project[] = [
     title: 'Haras Chimpay',
     category: 'Corporativo',
     description:
-      'Sitio web corporativo para empresa equina con diseño responsivo, galería de imágenes y sistema de contacto integrado.',
+      'Sitio para un haras de Chimpay con galería de caballos, información institucional y sistema de contacto integrado. Desarrollado en Nuxt.js con Firebase para gestión de contenido, completamente responsivo y optimizado para mobile.',
     tags: ['Vue.js', 'Nuxt.js', 'Tailwind CSS', 'Firebase'],
     image: '/proyectos/haras-chimpay-mockup.png',
     liveUrl: 'https://haraschimpay.com/',
@@ -73,7 +73,7 @@ export const projects: Project[] = [
     title: 'Web ProtoNature',
     category: 'E-commerce',
     description:
-      'E-commerce completo desarrollado en React con gestión de productos, carrito de compras, pagos integrados y autenticación de usuarios.',
+      'E-commerce completo para una marca de suplementos naturales. Incluye catálogo de productos, carrito de compras, integración con Stripe y autenticación de usuarios. Diseño orientado a conversión con foco en la experiencia de compra.',
     tags: ['React', 'Next.js', 'TypeScript', 'Stripe'],
     image: '/proyectos/protonature-mockup.png',
     liveUrl: 'https://protonature.com/',

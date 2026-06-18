@@ -8,6 +8,7 @@ const links = [
   { href: '#servicios',    label: 'Servicios' },
   { href: '#proyectos',    label: 'Proyectos' },
   { href: '#herramientas', label: 'Stack' },
+  { href: '#sobre-mi',     label: 'Sobre mí' },
   { href: '#contacto',     label: 'Contacto' },
 ]
 
@@ -15,6 +16,14 @@ export function SiteNav() {
   const [scrolled, setScrolled] = useState(false)
   const [open, setOpen] = useState(false)
   const [isMobile, setIsMobile] = useState(false)
+
+  const handleMobileNav = (e: React.MouseEvent<HTMLAnchorElement>, href: string) => {
+    e.preventDefault()
+    setOpen(false)
+    setTimeout(() => {
+      document.querySelector(href)?.scrollIntoView({ behavior: 'smooth' })
+    }, 50)
+  }
 
   useEffect(() => {
     const checkMobile = () => setIsMobile(window.innerWidth < 768)
@@ -175,7 +184,7 @@ export function SiteNav() {
                   >
                     <a
                       href={link.href}
-                      onClick={() => setOpen(false)}
+                      onClick={(e) => handleMobileNav(e, link.href)}
                       style={{
                         display: 'flex',
                         alignItems: 'center',
@@ -198,7 +207,7 @@ export function SiteNav() {
               <div style={{ padding: '8px 20px 20px' }}>
                 <a
                   href="#contacto"
-                  onClick={() => setOpen(false)}
+                  onClick={(e) => handleMobileNav(e, '#contacto')}
                   style={{
                     display: 'block',
                     textAlign: 'center',

@@ -2,7 +2,7 @@
 
 import { motion } from 'motion/react'
 import { useEffect, useState } from 'react'
-import { ArrowUpRight } from 'lucide-react'
+import { ArrowUpRight, Mail, MessageCircle } from 'lucide-react'
 
 export function Contact() {
   const [isMobile, setIsMobile] = useState(false)
@@ -97,6 +97,36 @@ export function Contact() {
             justifyContent: 'center',
             alignItems: 'center',
           }}>
+            {/* WhatsApp */}
+            <a
+              href="https://wa.me/5492314577877?text=Hola%20Francisco%2C%20vi%20tu%20portfolio%20y%20me%20gustar%C3%ADa%20hablar%20sobre%20un%20proyecto."
+              target="_blank"
+              rel="noopener noreferrer"
+              style={{
+                display: 'inline-flex',
+                alignItems: 'center',
+                justifyContent: 'center',
+                gap: 10,
+                width: isMobile ? '100%' : 'auto',
+                fontFamily: 'var(--font-body, "DM Sans", sans-serif)',
+                fontSize: 12,
+                letterSpacing: '0.18em',
+                textTransform: 'uppercase',
+                color: '#080808',
+                background: '#25d366',
+                padding: '16px 32px',
+                textDecoration: 'none',
+                transition: 'opacity 0.2s',
+                fontWeight: 600,
+              }}
+              onMouseEnter={e => (e.currentTarget.style.opacity = '0.85')}
+              onMouseLeave={e => (e.currentTarget.style.opacity = '1')}
+            >
+              <MessageCircle size={16} />
+              WhatsApp
+            </a>
+
+            {/* Email */}
             <a
               href="mailto:franciscogodoy_@hotmail.com"
               style={{
@@ -114,19 +144,22 @@ export function Contact() {
                 padding: '16px 32px',
                 textDecoration: 'none',
                 transition: 'opacity 0.2s',
+                fontWeight: 600,
               }}
               onMouseEnter={e => (e.currentTarget.style.opacity = '0.85')}
               onMouseLeave={e => (e.currentTarget.style.opacity = '1')}
             >
-              Contacta conmigo
-              <ArrowUpRight size={16} />
+              <Mail size={16} />
+              Enviar mail
             </a>
+
+            {/* Email visible */}
             <a
               href="mailto:franciscogodoy_@hotmail.com"
               style={{
                 fontFamily: 'var(--font-body, "DM Sans", sans-serif)',
                 fontSize: isMobile ? 13 : 14,
-                color: '#888',
+                color: '#555',
                 textDecoration: 'none',
                 display: 'inline-flex',
                 alignItems: 'center',
@@ -137,7 +170,7 @@ export function Contact() {
                 transition: 'color 0.2s, border-color 0.2s',
               }}
               onMouseEnter={e => { e.currentTarget.style.color = '#fff'; e.currentTarget.style.borderColor = '#555' }}
-              onMouseLeave={e => { e.currentTarget.style.color = '#888'; e.currentTarget.style.borderColor = '#2a2a2a' }}
+              onMouseLeave={e => { e.currentTarget.style.color = '#555'; e.currentTarget.style.borderColor = '#2a2a2a' }}
             >
               franciscogodoy_@hotmail.com
             </a>

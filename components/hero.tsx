@@ -107,8 +107,8 @@ export function Hero() {
             margin: '0 0 32px',
           }}
         >
-          Desarrollo aplicaciones web escalables y funcionales integrando
-          tecnologías modernas, con foco en experiencias simples y útiles.
+          Landing pages, e-commerce y sistemas a medida — entregados rápido,
+          construidos para durar. Me adapto a cada cliente y a cada presupuesto.
         </motion.p>
 
         {/* CTAs */}

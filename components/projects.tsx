@@ -43,9 +43,17 @@ export function Projects() {
           position: 'sticky',
           top: 0,
           height: '100vh',
-          display: 'grid',
-          gridTemplateColumns: '420px 1fr',
           overflow: 'clip',
+          display: 'flex',
+          justifyContent: 'center',
+        }}>
+        <div style={{
+          width: '100%',
+          maxWidth: 1280,
+          display: 'grid',
+          gridTemplateColumns: '380px 1fr',
+          height: '100vh',
+          margin: '0 auto',
         }}>
 
           {/* ── Left panel ── */}
@@ -53,8 +61,8 @@ export function Projects() {
             borderRight: '1px solid #1a1a1a',
             display: 'flex',
             flexDirection: 'column',
-            justifyContent: 'space-between',
-            padding: '48px 40px',
+            justifyContent: 'flex-start',
+            padding: '48px 32px',
             height: '100vh',
             overflow: 'visible',
           }}>
@@ -132,10 +140,8 @@ export function Projects() {
                   </li>
                 ))}
               </ul>
-            </div>
 
-            <div>
-              <div style={{ marginBottom: 20 }}>
+              <div style={{ marginTop: 24 }}>
                 <div style={{ height: 1, background: '#1a1a1a', marginBottom: 8 }}>
                   <div style={{
                     height: '100%',
@@ -169,26 +175,26 @@ export function Projects() {
                 display: 'flex',
                 flexDirection: 'column',
                 justifyContent: 'center',
-                padding: '20px 24px',
+                padding: '32px',
                 gap: 16,
                 overflow: 'hidden',
               }}
             >
               {/* Mockup image */}
               <div style={{
-                flex: '1 1 0',
-                minHeight: 0,
+                flex: '0 0 auto',
                 display: 'flex',
-                alignItems: 'center',
+                alignItems: 'flex-start',
                 justifyContent: 'center',
               }}>
                 <img
                   src={project.image}
                   alt={`Mockup — ${project.title}`}
                   style={{
-                    maxWidth: '100%',
-                    maxHeight: '100%',
+                    width: '100%',
+                    maxHeight: '60vh',
                     objectFit: 'contain',
+                    objectPosition: 'top',
                   }}
                 />
               </div>
@@ -278,6 +284,7 @@ export function Projects() {
               </AnimatePresence>
             </motion.div>
           </AnimatePresence>
+        </div>
         </div>
       </div>
 
