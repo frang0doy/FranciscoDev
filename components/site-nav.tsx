@@ -65,9 +65,9 @@ export function SiteNav() {
         <nav style={{
           padding: '0 20px',
           height: 56,
-          display: 'flex',
+          display: 'grid',
+          gridTemplateColumns: '1fr auto 1fr',
           alignItems: 'center',
-          justifyContent: 'space-between',
         }}>
 
           {/* Logo */}
@@ -83,9 +83,9 @@ export function SiteNav() {
           </a>
 
           {/* Center links — solo desktop */}
-          {!isMobile && (
+          {!isMobile ? (
             <ul style={{
-              display: 'flex', gap: 32, listStyle: 'none', margin: 0, padding: 0,
+              display: 'flex', gap: 32, listStyle: 'none', margin: 0, padding: 0, justifyContent: 'center',
             }}>
               {links.map(link => (
                 <li key={link.href}>
@@ -108,10 +108,10 @@ export function SiteNav() {
                 </li>
               ))}
             </ul>
-          )}
+          ) : <div />}
 
           {/* Right side */}
-          <div style={{ display: 'flex', alignItems: 'center', gap: 12 }}>
+          <div style={{ display: 'flex', alignItems: 'center', gap: 12, justifyContent: 'flex-end' }}>
             {/* CTA — solo desktop */}
             {!isMobile && (
               <a
