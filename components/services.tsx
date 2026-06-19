@@ -89,7 +89,7 @@ export function Services() {
             overflow: 'hidden',
           }}
         >
-          {services.map((service) => (
+          {services.map((service, i) => (
             <motion.article
               key={service.title}
               variants={cardVariants}
