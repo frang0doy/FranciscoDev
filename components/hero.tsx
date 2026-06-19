@@ -10,8 +10,9 @@ export function Hero() {
     target: ref,
     offset: ['start start', 'end start'],
   })
-  const y = useTransform(scrollYProgress, [0, 1], [0, 140])
-  const opacity = useTransform(scrollYProgress, [0, 0.8], [1, 0])
+  const y = useTransform(scrollYProgress, [0, 1], [0, 200])
+  const opacity = useTransform(scrollYProgress, [0, 0.6], [1, 0])
+  const scale = useTransform(scrollYProgress, [0, 1], [1, 0.94])
 
   return (
     <section
@@ -36,7 +37,7 @@ export function Hero() {
         pointerEvents: 'none',
       }} />
 
-      <motion.div style={{ y, opacity, maxWidth: 1280, margin: '0 auto', width: '100%' }}>
+      <motion.div style={{ y, opacity, scale, maxWidth: 1280, margin: '0 auto', width: '100%' }}>
 
         {/* Available badge */}
         <motion.span
