@@ -1,11 +1,23 @@
 'use client'
 
-import { motion } from 'motion/react'
-import { useEffect, useState } from 'react'
+import { motion, useScroll, useTransform } from 'motion/react'
+import { useEffect, useRef, useState } from 'react'
 import { ArrowUpRight, Mail, MessageCircle } from 'lucide-react'
+
+const ctaVariants = {
+  hidden: {},
+  show: { transition: { staggerChildren: 0.08, delayChildren: 0.3 } },
+}
+const ctaItem = {
+  hidden: { opacity: 0, y: 16 },
+  show: { opacity: 1, y: 0, transition: { duration: 0.5, ease: [0.22, 1, 0.36, 1] as [number,number,number,number] } },
+}
 
 export function Contact() {
   const [isMobile, setIsMobile] = useState(false)
+  const ref = useRef<HTMLElement>(null)
+  const { scrollYProgress } = useScroll({ target: ref, offset: ['start end', 'end start'] })
+  const bgY = useTransform(scrollYProgress, [0, 1], [60, -60])
 
   useEffect(() => {
     const check = () => setIsMobile(window.innerWidth < 768)
@@ -16,6 +28,7 @@ export function Contact() {
 
   return (
     <section
+      ref={ref}
       id="contacto"
       style={{
         background: '#080808',
@@ -25,14 +38,15 @@ export function Contact() {
         overflow: 'hidden',
       }}
     >
-      {/* Giant BG text */}
-      <div
+      {/* Giant BG text con parallax */}
+      <motion.div
         aria-hidden
         style={{
+          y: bgY,
           position: 'absolute',
           bottom: -20,
           left: '50%',
-          transform: 'translateX(-50%)',
+          x: '-50%',
           fontFamily: 'var(--font-display, "Bebas Neue", sans-serif)',
           fontSize: 'clamp(80px, 18vw, 220px)',
           color: '#0f0f0f',
@@ -44,7 +58,7 @@ export function Contact() {
         }}
       >
         HABLEMOS
-      </div>
+      </motion.div>
 
       <div style={{ maxWidth: 1280, margin: '0 auto', position: 'relative', zIndex: 1 }}>
         <motion.div
@@ -90,15 +104,21 @@ export function Contact() {
           </p>
 
           {/* CTAs */}
-          <div style={{
-            display: 'flex',
-            flexDirection: isMobile ? 'column' : 'row',
-            gap: 12,
-            justifyContent: 'center',
-            alignItems: 'center',
-          }}>
+          <motion.div
+            variants={ctaVariants}
+            initial="hidden"
+            whileInView="show"
+            viewport={{ once: true }}
+            style={{
+              display: 'flex',
+              flexDirection: isMobile ? 'column' : 'row',
+              gap: 12,
+              justifyContent: 'center',
+              alignItems: 'center',
+            }}
+          >
             {/* WhatsApp */}
-            <a
+            <motion.a variants={ctaItem}
               href="https://wa.me/5492314577877?text=Hola%20Francisco%2C%20vi%20tu%20portfolio%20y%20me%20gustar%C3%ADa%20hablar%20sobre%20un%20proyecto."
               target="_blank"
               rel="noopener noreferrer"
@@ -124,10 +144,11 @@ export function Contact() {
             >
               <MessageCircle size={16} />
               WhatsApp
-            </a>
+            </motion.a>
 
             {/* Email */}
-            <a
+            <motion.a
+              variants={ctaItem}
               href="mailto:franciscogodoy_@hotmail.com"
               style={{
                 display: 'inline-flex',
@@ -151,10 +172,11 @@ export function Contact() {
             >
               <Mail size={16} />
               Enviar mail
-            </a>
+            </motion.a>
 
             {/* Email visible */}
-            <a
+            <motion.a
+              variants={ctaItem}
               href="mailto:franciscogodoy_@hotmail.com"
               style={{
                 fontFamily: 'var(--font-body, "DM Sans", sans-serif)',
@@ -173,8 +195,8 @@ export function Contact() {
               onMouseLeave={e => { e.currentTarget.style.color = '#555'; e.currentTarget.style.borderColor = '#2a2a2a' }}
             >
               franciscogodoy_@hotmail.com
-            </a>
-          </div>
+            </motion.a>
+          </motion.div>
         </motion.div>
       </div>
     </section>

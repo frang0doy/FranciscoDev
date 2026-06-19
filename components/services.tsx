@@ -4,6 +4,22 @@ import { motion } from 'motion/react'
 import { useEffect, useState } from 'react'
 import { services } from '@/lib/portfolio-data'
 
+const containerVariants = {
+  hidden: {},
+  show: {
+    transition: { staggerChildren: 0.1, delayChildren: 0.05 },
+  },
+}
+
+const cardVariants = {
+  hidden: { opacity: 0, y: 32 },
+  show: {
+    opacity: 1,
+    y: 0,
+    transition: { duration: 0.6, ease: [0.22, 1, 0.36, 1] as [number,number,number,number] },
+  },
+}
+
 export function Services() {
   const [isMobile, setIsMobile] = useState(false)
 
@@ -58,22 +74,25 @@ export function Services() {
         </motion.div>
 
         {/* Cards grid */}
-        <div style={{
-          display: 'grid',
-          gridTemplateColumns: isMobile ? '1fr' : 'repeat(3, 1fr)',
-          gap: 1,
-          background: '#1a1a1a',
-          border: '1px solid #1a1a1a',
-          borderRadius: 16,
-          overflow: 'hidden',
-        }}>
+        <motion.div
+          variants={containerVariants}
+          initial="hidden"
+          whileInView="show"
+          viewport={{ once: true, margin: '-60px' }}
+          style={{
+            display: 'grid',
+            gridTemplateColumns: isMobile ? '1fr' : 'repeat(3, 1fr)',
+            gap: 1,
+            background: '#1a1a1a',
+            border: '1px solid #1a1a1a',
+            borderRadius: 16,
+            overflow: 'hidden',
+          }}
+        >
           {services.map((service, i) => (
             <motion.article
               key={service.title}
-              initial={{ opacity: 0, y: 24 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true, margin: '-40px' }}
-              transition={{ duration: 0.6, delay: isMobile ? 0 : (i % 3) * 0.08, ease: [0.22, 1, 0.36, 1] as [number,number,number,number] }}
+              variants={cardVariants}
               style={{
                 background: '#0f0f0f',
                 padding: isMobile ? '24px 20px' : '32px',
@@ -118,7 +137,7 @@ export function Services() {
               </p>
             </motion.article>
           ))}
-        </div>
+        </motion.div>
       </div>
     </section>
   )
